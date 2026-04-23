@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuna | Sports & Streetwear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        
+        .navbar-brand { font-weight: bold; font-size: 1.5rem; letter-spacing: 2px; }
+        .product-card:hover { transform: translateY(-5px); transition: 0.3s ease-in-out; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .wishlist-btn { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <a class="navbar-brand text-uppercase" href="#">Tuna.</a>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                </ul>
+                
+                <form class="d-flex me-3" id="searchForm">
+                    <input class="form-control me-2" type="search" placeholder="Cari sneakers, jaket..." aria-label="Search" id="searchInput">
+                    <button class="btn btn-outline-dark" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <a href="#about" class="text-dark me-3 fs-5" title="Profile"><i class="bi bi-person"></i></a>
+                <button type="button" class="btn btn-dark position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart2"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadge">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title text-uppercase fw-bold" id="offcanvasMenuLabel">Tuna.</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action">Home</a>
+                <a href="#products" class="list-group-item list-group-item-action">Shop</a>
+                <a href="#about" class="list-group-item list-group-item-action">About Us</a>
+                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-bs-toggle="modal" data-bs-target="#cartModal" data-bs-dismiss="offcanvas">
+                    Keranjang Belanja
+                    <span class="badge bg-dark rounded-pill" id="cartBadgeSidebar">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <header class="container mt-4">
+        <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                    <div class="p-5 text-center bg-dark text-white rounded" style="min-height: 300px; display: flex; flex-direction: column; justify-content: center;">
+                        <h1 class="fw-bold">Tuna Urban Collection</h1>
+                        <p>Koleksi streetwear terbaru untuk gaya aktif Anda.</p>
+                        <div><a href="#products" class="btn btn-light mt-2">Belanja Sekarang</a></div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="p-5 text-center bg-secondary text-white rounded" style="min-height: 300px; display: flex; flex-direction: column; justify-content: center;">
+                        <h1 class="fw-bold">Diskon Hingga 50%</h1>
+                        <p>Penawaran khusus untuk perlengkapan olahraga.</p>
+                        <div><a href="#products" class="btn btn-light mt-2">Lihat Promo</a></div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mt-5" id="products">
+        <h2 class="fw-bold mb-4 border-bottom pb-2">Koleksi Terbaru</h2>
+        <div class="row g-4">
+            
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 product-card">
+                    <div class="bg-light text-center py-5 border-bottom">
+                        <i class="bi bi-shop fs-1 text-secondary"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Tuna Runner Pro</h5>
+                            <i class="bi bi-heart fs-5 text-danger wishlist-btn" onclick="toggleWishlist(this, 'Tuna Runner Pro')"></i>
+                        </div>
+                        <p class="card-text text-muted">Sneakers lari dengan bantalan ekstra.</p>
+                        <h6 class="fw-bold">Rp 1.200.000</h6>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 pb-3">
+                        <button class="btn btn-dark w-100" onclick="addToCart('Tuna Runner Pro', 1200000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 product-card">
+                    <div class="bg-light text-center py-5 border-bottom">
+                        <i class="bi bi-shop fs-1 text-secondary"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Tuna Windbreaker</h5>
+                            <i class="bi bi-heart fs-5 text-danger wishlist-btn" onclick="toggleWishlist(this, 'Tuna Windbreaker')"></i>
+                        </div>
+                        <p class="card-text text-muted">Jaket tahan angin untuk aktivitas luar ruang.</p>
+                        <h6 class="fw-bold">Rp 750.000</h6>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 pb-3">
+                        <button class="btn btn-dark w-100" onclick="addToCart('Tuna Windbreaker', 750000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 product-card">
+                    <div class="bg-light text-center py-5 border-bottom">
+                        <i class="bi bi-shop fs-1 text-secondary"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0">Tuna Classic Cap</h5>
+                            <i class="bi bi-heart fs-5 text-danger wishlist-btn" onclick="toggleWishlist(this, 'Tuna Classic Cap')"></i>
+                        </div>
+                        <p class="card-text text-muted">Topi olahraga material sirkulasi udara.</p>
+                        <h6 class="fw-bold">Rp 250.000</h6>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 pb-3">
+                        <button class="btn btn-dark w-100" onclick="addToCart('Tuna Classic Cap', 250000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    
